@@ -1,0 +1,2112 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Guia do Imigrante Brasileiro na Espanha 🇧🇷🇪🇸</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,700;0,9..144,900;1,9..144,400&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --sol: #F5A623;
+  --tomate: #C0392B;
+  --terra: #8B2500;
+  --verde: #1A6B3A;
+  --verde-claro: #2ECC71;
+  --creme: #FDF6E3;
+  --escuro: #1A1008;
+  --medio: #3D2B1F;
+  --cinza: #6B5B4E;
+  --bege: #EDE0C4;
+  --branco: #FEFEFE;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--creme);
+  color: var(--escuro);
+  overflow-x: hidden;
+}
+
+/* ===== NOISE TEXTURE OVERLAY ===== */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.4;
+}
+
+/* ===== NAVBAR ===== */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 3rem;
+  background: rgba(253,246,227,0.88);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(139,37,0,0.1);
+  transition: box-shadow 0.3s;
+}
+nav.scrolled { box-shadow: 0 4px 30px rgba(139,37,0,0.12); }
+
+.nav-logo {
+  font-family: 'Fraunces', serif;
+  font-weight: 900;
+  font-size: 1.1rem;
+  color: var(--terra);
+  letter-spacing: -0.5px;
+  text-decoration: none;
+}
+.nav-logo span { color: var(--sol); }
+
+.nav-links {
+  display: flex;
+  gap: 2rem;
+  list-style: none;
+}
+.nav-links a {
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--medio);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--tomate); }
+
+/* ===== HERO ===== */
+.hero {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-left {
+  background: var(--terra);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 8rem 5rem 5rem 5rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-left::before {
+  content: '';
+  position: absolute;
+  width: 500px; height: 500px;
+  background: radial-gradient(circle, rgba(245,166,35,0.25) 0%, transparent 70%);
+  bottom: -100px; right: -100px;
+  border-radius: 50%;
+}
+
+.hero-eyebrow {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--sol);
+  margin-bottom: 1.5rem;
+  opacity: 0;
+  animation: fadeUp 0.8s 0.2s forwards;
+}
+
+.hero-title {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(3rem, 5vw, 4.5rem);
+  font-weight: 900;
+  line-height: 1;
+  color: var(--creme);
+  margin-bottom: 1.5rem;
+  opacity: 0;
+  animation: fadeUp 0.8s 0.4s forwards;
+}
+
+.hero-title em {
+  font-style: italic;
+  color: var(--sol);
+}
+
+.hero-desc {
+  font-size: 1rem;
+  line-height: 1.7;
+  color: rgba(253,246,227,0.75);
+  max-width: 38ch;
+  margin-bottom: 2.5rem;
+  opacity: 0;
+  animation: fadeUp 0.8s 0.6s forwards;
+}
+
+.hero-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  opacity: 0;
+  animation: fadeUp 0.8s 0.8s forwards;
+}
+
+.badge {
+  background: rgba(245,166,35,0.15);
+  border: 1px solid rgba(245,166,35,0.4);
+  color: var(--sol);
+  padding: 0.35rem 0.9rem;
+  border-radius: 100px;
+  font-size: 0.78rem;
+  font-weight: 500;
+}
+
+.hero-right {
+  background: var(--sol);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-start;
+  padding: 5rem 5rem 5rem 4rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-right::before {
+  content: '🇪🇸';
+  position: absolute;
+  top: 5rem; right: 4rem;
+  font-size: 4rem;
+  opacity: 0.3;
+}
+
+.hero-index {
+  width: 100%;
+  opacity: 0;
+  animation: fadeUp 0.8s 1s forwards;
+}
+
+.hero-index-title {
+  font-family: 'Fraunces', serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--terra);
+  margin-bottom: 1.5rem;
+}
+
+.index-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+.index-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  text-decoration: none;
+  padding: 0.85rem 1rem;
+  background: rgba(139,37,0,0.08);
+  border-radius: 10px;
+  transition: all 0.25s;
+  border: 1px solid transparent;
+}
+
+.index-item:hover {
+  background: var(--terra);
+  border-color: var(--terra);
+  transform: translateY(-2px);
+}
+
+.index-item:hover .idx-num,
+.index-item:hover .idx-label { color: var(--creme); }
+
+.idx-num {
+  font-family: 'Fraunces', serif;
+  font-size: 1.4rem;
+  font-weight: 900;
+  color: var(--terra);
+  line-height: 1;
+  min-width: 2rem;
+}
+
+.idx-label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--escuro);
+  line-height: 1.3;
+}
+
+/* ===== SECTIONS GENERAL ===== */
+section {
+  padding: 6rem 0;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+.section-header {
+  display: flex;
+  align-items: baseline;
+  gap: 1.5rem;
+  margin-bottom: 3.5rem;
+}
+
+.chapter-num {
+  font-family: 'Fraunces', serif;
+  font-size: 5rem;
+  font-weight: 900;
+  color: var(--bege);
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.section-title-group {}
+
+.section-eyebrow {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--cinza);
+  margin-bottom: 0.4rem;
+}
+
+.section-title {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(2rem, 3.5vw, 2.8rem);
+  font-weight: 900;
+  line-height: 1.05;
+  color: var(--escuro);
+}
+
+/* ===== CAP 1 – ESPANHOL ===== */
+#espanhol {
+  background: var(--escuro);
+  color: var(--creme);
+}
+
+#espanhol .chapter-num { color: rgba(253,246,227,0.08); }
+#espanhol .section-eyebrow { color: rgba(245,166,35,0.7); }
+#espanhol .section-title { color: var(--creme); }
+
+.lang-hero {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 3rem;
+  align-items: start;
+}
+
+.main-resource {
+  background: linear-gradient(135deg, var(--tomate), var(--terra));
+  border-radius: 20px;
+  padding: 2.5rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.main-resource::after {
+  content: '';
+  position: absolute;
+  top: -30px; right: -30px;
+  width: 150px; height: 150px;
+  background: radial-gradient(circle, rgba(245,166,35,0.3), transparent 70%);
+  border-radius: 50%;
+}
+
+.resource-tag {
+  display: inline-block;
+  background: var(--sol);
+  color: var(--terra);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.25rem 0.7rem;
+  border-radius: 100px;
+  margin-bottom: 1.2rem;
+}
+
+.resource-name {
+  font-family: 'Fraunces', serif;
+  font-size: 1.8rem;
+  font-weight: 900;
+  color: var(--creme);
+  margin-bottom: 1rem;
+  line-height: 1.1;
+}
+
+.resource-features {
+  list-style: none;
+  margin-bottom: 1.5rem;
+}
+
+.resource-features li {
+  font-size: 0.88rem;
+  color: rgba(253,246,227,0.85);
+  padding: 0.35rem 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.resource-features li::before { content: '✦'; color: var(--sol); flex-shrink: 0; }
+
+.resource-btn {
+  display: inline-block;
+  background: var(--sol);
+  color: var(--terra);
+  font-weight: 700;
+  font-size: 0.85rem;
+  padding: 0.75rem 1.5rem;
+  border-radius: 100px;
+  text-decoration: none;
+  transition: all 0.2s;
+}
+
+.resource-btn:hover {
+  background: var(--creme);
+  transform: scale(1.03);
+}
+
+.other-resources {}
+
+.other-resources h3 {
+  font-family: 'Fraunces', serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: rgba(253,246,227,0.6);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.8rem;
+  margin-bottom: 1rem;
+}
+
+.resource-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin-bottom: 2rem;
+}
+
+.resource-list li {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.9rem;
+  color: rgba(253,246,227,0.85);
+  padding: 0.6rem 0;
+  border-bottom: 1px solid rgba(253,246,227,0.08);
+}
+
+.res-icon {
+  width: 32px; height: 32px;
+  background: rgba(245,166,35,0.12);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+  flex-shrink: 0;
+}
+
+/* Level table */
+.level-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 3rem;
+}
+
+.level-table th {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(253,246,227,0.45);
+  text-align: left;
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid rgba(253,246,227,0.1);
+}
+
+.level-table td {
+  padding: 1rem;
+  font-size: 0.9rem;
+  color: rgba(253,246,227,0.85);
+  border-bottom: 1px solid rgba(253,246,227,0.06);
+  vertical-align: middle;
+}
+
+.level-pill {
+  display: inline-block;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.8rem;
+  font-weight: 500;
+  padding: 0.2rem 0.6rem;
+  border-radius: 6px;
+  background: rgba(245,166,35,0.15);
+  color: var(--sol);
+}
+
+/* ===== CAP 2 – TRABALHO ===== */
+#trabalho {
+  background: var(--creme);
+}
+
+.trabalho-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+  margin-bottom: 3rem;
+}
+
+.job-site-card {
+  background: var(--branco);
+  border: 1px solid var(--bege);
+  border-radius: 16px;
+  padding: 1.5rem;
+  transition: all 0.3s;
+  text-decoration: none;
+  color: inherit;
+  display: block;
+}
+
+.job-site-card:hover {
+  border-color: var(--sol);
+  transform: translateY(-4px);
+  box-shadow: 0 12px 30px rgba(139,37,0,0.1);
+}
+
+.job-site-card .site-name {
+  font-family: 'Fraunces', serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--terra);
+  margin-bottom: 0.4rem;
+}
+
+.job-site-card .site-url {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.7rem;
+  color: var(--cinza);
+  margin-bottom: 0.75rem;
+}
+
+.job-site-card .site-desc {
+  font-size: 0.82rem;
+  color: var(--medio);
+  line-height: 1.5;
+}
+
+.ett-section h3 {
+  font-family: 'Fraunces', serif;
+  font-size: 1.5rem;
+  font-weight: 900;
+  color: var(--escuro);
+  margin-bottom: 1.25rem;
+}
+
+.ett-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+  margin-bottom: 3rem;
+}
+
+.ett-card {
+  background: var(--terra);
+  color: var(--creme);
+  border-radius: 12px;
+  padding: 1rem 1.25rem;
+  text-decoration: none;
+  transition: all 0.25s;
+}
+
+.ett-card:hover {
+  background: var(--tomate);
+  transform: scale(1.02);
+}
+
+.ett-name {
+  font-family: 'Fraunces', serif;
+  font-weight: 700;
+  font-size: 1rem;
+  margin-bottom: 0.25rem;
+}
+
+.ett-spec {
+  font-size: 0.75rem;
+  color: rgba(253,246,227,0.7);
+}
+
+/* SEPE box */
+.sepe-box {
+  background: linear-gradient(135deg, #1A6B3A, #0e4524);
+  border-radius: 20px;
+  padding: 2.5rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  align-items: center;
+}
+
+.sepe-box h3 {
+  font-family: 'Fraunces', serif;
+  font-size: 1.6rem;
+  font-weight: 900;
+  color: var(--creme);
+  margin-bottom: 1rem;
+}
+
+.sepe-box p {
+  font-size: 0.9rem;
+  color: rgba(253,246,227,0.8);
+  line-height: 1.6;
+}
+
+.sepe-steps {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.sepe-steps li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  font-size: 0.88rem;
+  color: rgba(253,246,227,0.9);
+}
+
+.step-dot {
+  width: 22px; height: 22px;
+  background: var(--verde-claro);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: var(--escuro);
+  flex-shrink: 0;
+}
+
+/* ===== CAP 3 – APARTAMENTO ===== */
+#apartamento {
+  background: #F7EDD6;
+}
+
+.apt-platforms {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  margin-bottom: 3rem;
+}
+
+.apt-card {
+  background: var(--branco);
+  border-radius: 14px;
+  padding: 1.25rem;
+  border: 1px solid rgba(139,37,0,0.08);
+  transition: all 0.3s;
+  text-decoration: none;
+  color: inherit;
+}
+
+.apt-card:hover {
+  border-color: var(--sol);
+  box-shadow: 0 8px 24px rgba(245,166,35,0.2);
+  transform: translateY(-3px);
+}
+
+.apt-card .apt-name {
+  font-family: 'Fraunces', serif;
+  font-weight: 700;
+  color: var(--terra);
+  font-size: 1rem;
+  margin-bottom: 0.3rem;
+}
+
+.apt-card .apt-url {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.67rem;
+  color: var(--cinza);
+  margin-bottom: 0.5rem;
+}
+
+.apt-card .apt-desc {
+  font-size: 0.78rem;
+  color: var(--medio);
+  line-height: 1.4;
+}
+
+.apt-bottom {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: 2rem;
+}
+
+.docs-box {
+  background: var(--terra);
+  border-radius: 18px;
+  padding: 2rem;
+}
+
+.docs-box h3 {
+  font-family: 'Fraunces', serif;
+  font-size: 1.2rem;
+  font-weight: 900;
+  color: var(--sol);
+  margin-bottom: 1.25rem;
+}
+
+.doc-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.doc-list li {
+  font-size: 0.85rem;
+  color: rgba(253,246,227,0.9);
+  display: flex;
+  gap: 0.5rem;
+  align-items: flex-start;
+}
+
+.doc-list li::before { content: '✔'; color: var(--verde-claro); flex-shrink: 0; }
+
+.prices-box {}
+
+.prices-box h3 {
+  font-family: 'Fraunces', serif;
+  font-size: 1.2rem;
+  font-weight: 900;
+  color: var(--escuro);
+  margin-bottom: 1.25rem;
+}
+
+.price-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.price-table thead th {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--cinza);
+  text-align: left;
+  padding: 0.5rem 0.75rem;
+  border-bottom: 2px solid var(--bege);
+}
+
+.price-table tbody td {
+  padding: 0.75rem;
+  font-size: 0.88rem;
+  color: var(--medio);
+  border-bottom: 1px solid var(--bege);
+}
+
+.price-table tbody tr:first-child td { font-weight: 600; color: var(--escuro); }
+.price-table tbody td:first-child { font-weight: 600; color: var(--terra); }
+
+.price-tag {
+  background: var(--creme);
+  border: 1px solid var(--bege);
+  border-radius: 6px;
+  padding: 0.2rem 0.5rem;
+  font-size: 0.82rem;
+}
+
+/* ===== CAP 4 – NIE ===== */
+#nie {
+  background: var(--escuro);
+  color: var(--creme);
+}
+
+#nie .chapter-num { color: rgba(253,246,227,0.06); }
+#nie .section-eyebrow { color: rgba(245,166,35,0.7); }
+#nie .section-title { color: var(--creme); }
+
+.nie-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+}
+
+.nie-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.nie-step {
+  display: grid;
+  grid-template-columns: 50px 1fr;
+  gap: 1rem;
+  align-items: start;
+}
+
+.nie-step-num {
+  width: 50px; height: 50px;
+  background: var(--sol);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Fraunces', serif;
+  font-size: 1.4rem;
+  font-weight: 900;
+  color: var(--terra);
+  flex-shrink: 0;
+}
+
+.nie-step-content h4 {
+  font-family: 'Fraunces', serif;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--sol);
+  margin-bottom: 0.3rem;
+}
+
+.nie-step-content p {
+  font-size: 0.85rem;
+  color: rgba(253,246,227,0.75);
+  line-height: 1.5;
+}
+
+.nie-docs {
+  background: rgba(253,246,227,0.05);
+  border: 1px solid rgba(245,166,35,0.2);
+  border-radius: 18px;
+  padding: 2rem;
+}
+
+.nie-docs h3 {
+  font-family: 'Fraunces', serif;
+  font-size: 1.1rem;
+  font-weight: 900;
+  color: var(--sol);
+  margin-bottom: 1.25rem;
+}
+
+.nie-doc-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.nie-doc-list li {
+  font-size: 0.88rem;
+  color: rgba(253,246,227,0.85);
+  display: flex;
+  gap: 0.5rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid rgba(253,246,227,0.06);
+}
+
+.nie-doc-list li::before { content: '✔'; color: var(--verde-claro); flex-shrink: 0; }
+
+.nie-tip {
+  margin-top: 1.5rem;
+  background: rgba(26,107,58,0.25);
+  border-left: 3px solid var(--verde-claro);
+  padding: 1rem;
+  border-radius: 0 10px 10px 0;
+  font-size: 0.85rem;
+  color: rgba(253,246,227,0.9);
+}
+
+.nie-links {
+  margin-top: 1rem;
+}
+
+.nie-link {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.78rem;
+  color: var(--sol);
+  text-decoration: none;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid rgba(245,166,35,0.15);
+  transition: color 0.2s;
+}
+.nie-link:hover { color: var(--creme); }
+
+/* ===== CAP 5 – ADVOGADO ===== */
+#advogado {
+  background: var(--sol);
+}
+
+.adv-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: start;
+}
+
+.adv-card {
+  background: var(--terra);
+  border-radius: 24px;
+  padding: 3rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.adv-card::before {
+  content: '⚖';
+  position: absolute;
+  bottom: -1rem; right: 1rem;
+  font-size: 8rem;
+  opacity: 0.06;
+}
+
+.adv-name {
+  font-family: 'Fraunces', serif;
+  font-size: 2rem;
+  font-weight: 900;
+  color: var(--creme);
+  margin-bottom: 0.5rem;
+}
+
+.adv-title {
+  font-size: 0.85rem;
+  color: rgba(253,246,227,0.6);
+  margin-bottom: 1.5rem;
+}
+
+.adv-phone {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.5rem;
+}
+
+.adv-phone-num {
+  font-family: 'Fraunces', serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--sol);
+}
+
+.adv-wa-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: #25D366;
+  color: white;
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 0.6rem 1.2rem;
+  border-radius: 100px;
+  text-decoration: none;
+  margin-top: 1.5rem;
+  transition: all 0.2s;
+}
+
+.adv-wa-btn:hover {
+  background: #1ebe59;
+  transform: scale(1.03);
+}
+
+.adv-services {}
+.adv-services h3 {
+  font-family: 'Fraunces', serif;
+  font-size: 1.3rem;
+  font-weight: 900;
+  color: var(--terra);
+  margin-bottom: 1.25rem;
+}
+
+.service-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-bottom: 2rem;
+}
+
+.service-list li {
+  display: flex;
+  gap: 0.75rem;
+  font-size: 0.9rem;
+  color: var(--medio);
+}
+
+.service-list li::before { content: '✔'; color: var(--verde); font-weight: 700; flex-shrink: 0; }
+
+.free-resources h3 {
+  font-size: 0.75rem;
+  font-family: 'DM Mono', monospace;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--cinza);
+  margin-bottom: 0.75rem;
+}
+
+.free-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.free-list li {
+  font-size: 0.82rem;
+  color: var(--medio);
+}
+
+/* ===== CAP 6 – SAUDE & BANCOS ===== */
+#saude {
+  background: var(--creme);
+}
+
+.saude-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr;
+  gap: 1.5rem;
+}
+
+.saude-card {
+  background: var(--branco);
+  border-radius: 18px;
+  padding: 2rem;
+  border: 1px solid var(--bege);
+}
+
+.saude-card.featured {
+  background: linear-gradient(135deg, var(--verde), #0e4524);
+  border-color: var(--verde);
+}
+
+.saude-card h3 {
+  font-family: 'Fraunces', serif;
+  font-size: 1.2rem;
+  font-weight: 900;
+  margin-bottom: 1.25rem;
+  color: var(--terra);
+}
+
+.saude-card.featured h3 { color: var(--sol); }
+
+.saude-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.saude-list li {
+  font-size: 0.85rem;
+  color: var(--medio);
+  display: flex;
+  gap: 0.5rem;
+  line-height: 1.4;
+}
+
+.saude-card.featured .saude-list li { color: rgba(253,246,227,0.85); }
+
+.saude-list li::before { content: '▸'; color: var(--sol); flex-shrink: 0; }
+
+.bank-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.bank-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.65rem 0;
+  border-bottom: 1px solid var(--bege);
+}
+
+.bank-icon {
+  width: 32px; height: 32px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+
+.bank-name {
+  font-weight: 600;
+  font-size: 0.88rem;
+  color: var(--escuro);
+}
+
+.bank-tip {
+  font-size: 0.75rem;
+  color: var(--cinza);
+}
+
+/* Cost table */
+.cost-table-box {
+  margin-top: 3rem;
+  background: var(--terra);
+  border-radius: 20px;
+  padding: 2.5rem;
+}
+
+.cost-table-box h3 {
+  font-family: 'Fraunces', serif;
+  font-size: 1.3rem;
+  font-weight: 900;
+  color: var(--sol);
+  margin-bottom: 1.5rem;
+}
+
+.cost-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.cost-table th {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(245,166,35,0.6);
+  text-align: left;
+  padding: 0.5rem 1rem;
+  border-bottom: 1px solid rgba(253,246,227,0.1);
+}
+
+.cost-table td {
+  padding: 0.85rem 1rem;
+  font-size: 0.9rem;
+  color: rgba(253,246,227,0.85);
+  border-bottom: 1px solid rgba(253,246,227,0.06);
+}
+
+.cost-table tr:last-child td {
+  color: var(--sol);
+  font-weight: 700;
+  font-family: 'Fraunces', serif;
+  font-size: 1rem;
+  border-top: 1px solid rgba(245,166,35,0.3);
+  border-bottom: none;
+}
+
+/* ===== CAP 7 & 8 – WHATSAPP ===== */
+#whatsapp {
+  background: #F0EAD6;
+}
+
+.wa-alert {
+  background: rgba(192,57,43,0.1);
+  border: 1px solid rgba(192,57,43,0.3);
+  border-radius: 12px;
+  padding: 1rem 1.25rem;
+  font-size: 0.85rem;
+  color: var(--tomate);
+  margin-bottom: 2.5rem;
+  display: flex;
+  gap: 0.5rem;
+  align-items: flex-start;
+}
+
+.wa-main-group {
+  background: linear-gradient(135deg, #075E54, #128C7E);
+  border-radius: 18px;
+  padding: 2rem;
+  margin-bottom: 2.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.wa-main-info h3 {
+  font-family: 'Fraunces', serif;
+  font-size: 1.5rem;
+  font-weight: 900;
+  color: white;
+  margin-bottom: 0.4rem;
+}
+
+.wa-main-info p {
+  font-size: 0.85rem;
+  color: rgba(255,255,255,0.75);
+}
+
+.wa-join-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: #25D366;
+  color: white;
+  font-weight: 700;
+  font-size: 0.85rem;
+  padding: 0.75rem 1.5rem;
+  border-radius: 100px;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: all 0.2s;
+}
+
+.wa-join-btn:hover { background: #1ebe59; transform: scale(1.03); }
+
+.wa-cities-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.75rem;
+  margin-bottom: 2rem;
+}
+
+.wa-city-card {
+  background: var(--branco);
+  border-radius: 12px;
+  padding: 1rem;
+  text-decoration: none;
+  color: inherit;
+  border: 1px solid var(--bege);
+  transition: all 0.2s;
+  display: block;
+}
+
+.wa-city-card:hover {
+  border-color: #25D366;
+  transform: translateY(-2px);
+}
+
+.wa-city-name {
+  font-weight: 600;
+  font-size: 0.88rem;
+  color: var(--escuro);
+  margin-bottom: 0.25rem;
+}
+
+.wa-city-flag {
+  font-size: 1.2rem;
+}
+
+.wa-spec-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin-top: 2.5rem;
+}
+
+.wa-spec-card {
+  border-radius: 14px;
+  padding: 1.5rem;
+  text-decoration: none;
+  color: var(--creme);
+  display: block;
+  transition: all 0.25s;
+}
+
+.wa-spec-card.vagas { background: var(--verde); }
+.wa-spec-card.quartos { background: var(--tomate); }
+.wa-spec-card.maes { background: #9B59B6; }
+
+.wa-spec-card:hover { filter: brightness(1.1); transform: translateY(-3px); }
+
+.wa-spec-type {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 0.7;
+  margin-bottom: 0.5rem;
+}
+
+.wa-spec-name {
+  font-family: 'Fraunces', serif;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+/* ===== CAP 9 – DICAS ===== */
+#dicas {
+  background: var(--terra);
+  color: var(--creme);
+}
+
+#dicas .chapter-num { color: rgba(253,246,227,0.06); }
+#dicas .section-eyebrow { color: rgba(245,166,35,0.6); }
+#dicas .section-title { color: var(--creme); }
+
+.dicas-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+}
+
+.dica-card {
+  background: rgba(253,246,227,0.07);
+  border: 1px solid rgba(253,246,227,0.1);
+  border-radius: 16px;
+  padding: 1.5rem;
+  transition: all 0.3s;
+}
+
+.dica-card:hover {
+  background: rgba(253,246,227,0.12);
+  border-color: rgba(245,166,35,0.4);
+  transform: translateY(-3px);
+}
+
+.dica-icon {
+  font-size: 1.8rem;
+  margin-bottom: 0.75rem;
+}
+
+.dica-title {
+  font-family: 'Fraunces', serif;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--sol);
+  margin-bottom: 0.5rem;
+  line-height: 1.2;
+}
+
+.dica-text {
+  font-size: 0.82rem;
+  color: rgba(253,246,227,0.75);
+  line-height: 1.5;
+}
+
+/* ===== FOOTER ===== */
+footer {
+  background: var(--escuro);
+  color: rgba(253,246,227,0.5);
+  padding: 3rem;
+  text-align: center;
+}
+
+footer p {
+  font-size: 0.82rem;
+  line-height: 1.7;
+}
+
+footer strong { color: var(--sol); }
+
+/* ===== ANIMATIONS ===== */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 900px) {
+  .hero { grid-template-columns: 1fr; }
+  .hero-right { display: none; }
+  .hero-left { padding: 7rem 2rem 4rem; }
+  .nav-links { display: none; }
+  nav { padding: 1rem 1.5rem; }
+  .lang-hero, .nie-grid, .adv-layout, .sepe-box { grid-template-columns: 1fr; }
+  .trabalho-grid, .ett-grid, .apt-platforms, .wa-cities-grid, .dicas-grid, .saude-grid { grid-template-columns: 1fr 1fr; }
+  .wa-spec-grid { grid-template-columns: 1fr; }
+  .apt-bottom { grid-template-columns: 1fr; }
+  .wa-main-group { flex-direction: column; gap: 1rem; text-align: center; }
+  section { padding: 4rem 0; }
+  .container { padding: 0 1.25rem; }
+  .hero-title { font-size: 2.5rem; }
+}
+
+/* ===== SCROLL INDICATOR ===== */
+.scroll-progress {
+  position: fixed;
+  top: 0; left: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--sol), var(--tomate));
+  z-index: 200;
+  transition: width 0.1s;
+  width: 0%;
+}
+</style>
+</head>
+<body>
+
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<nav id="navbar">
+  <a href="#" class="nav-logo">🇧🇷 Guia <span>ES</span> 🇪🇸</a>
+  <ul class="nav-links">
+    <li><a href="#espanhol">Espanhol</a></li>
+    <li><a href="#trabalho">Trabalho</a></li>
+    <li><a href="#apartamento">Apartamento</a></li>
+    <li><a href="#nie">NIE</a></li>
+    <li><a href="#advogado">Advogado</a></li>
+    <li><a href="#saude">Saúde</a></li>
+    <li><a href="#whatsapp">WhatsApp</a></li>
+    <li><a href="#dicas">Dicas</a></li>
+  </ul>
+</nav>
+
+<!-- ===== HERO ===== -->
+<div class="hero">
+  <div class="hero-left">
+    <p class="hero-eyebrow">Edição 2026 — Guia Completo</p>
+    <h1 class="hero-title">Guia do<br/>Imigrante<br/><em>Brasileiro</em><br/>na Espanha</h1>
+    <p class="hero-desc">Tudo o que você precisa saber para viver, trabalhar e se estabelecer na Espanha. Desde o primeiro passo até a estabilidade.</p>
+    <div class="hero-badges">
+      <span class="badge">Trabalho</span>
+      <span class="badge">Apartamento</span>
+      <span class="badge">NIE</span>
+      <span class="badge">Advogado</span>
+      <span class="badge">Saúde</span>
+      <span class="badge">WhatsApp</span>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-index">
+      <p class="hero-index-title">Índice do Guia</p>
+      <div class="index-grid">
+        <a href="#espanhol" class="index-item">
+          <span class="idx-num">1</span>
+          <span class="idx-label">Aprender Espanhol</span>
+        </a>
+        <a href="#trabalho" class="index-item">
+          <span class="idx-num">2</span>
+          <span class="idx-label">Procurar Trabalho</span>
+        </a>
+        <a href="#apartamento" class="index-item">
+          <span class="idx-num">3</span>
+          <span class="idx-label">Apartamento</span>
+        </a>
+        <a href="#nie" class="index-item">
+          <span class="idx-num">4</span>
+          <span class="idx-label">Documentação NIE</span>
+        </a>
+        <a href="#advogado" class="index-item">
+          <span class="idx-num">5</span>
+          <span class="idx-label">Advogado</span>
+        </a>
+        <a href="#saude" class="index-item">
+          <span class="idx-num">6</span>
+          <span class="idx-label">Saúde & Bancos</span>
+        </a>
+        <a href="#whatsapp" class="index-item">
+          <span class="idx-num">7-8</span>
+          <span class="idx-label">Grupos WhatsApp</span>
+        </a>
+        <a href="#dicas" class="index-item">
+          <span class="idx-num">9</span>
+          <span class="idx-label">Dicas de Ouro</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== CAP 1 – ESPANHOL ===== -->
+<section id="espanhol">
+  <div class="container">
+    <div class="section-header">
+      <div class="chapter-num">01</div>
+      <div class="section-title-group">
+        <p class="section-eyebrow">Capítulo 1</p>
+        <h2 class="section-title">Aprender<br/>Espanhol</h2>
+      </div>
+    </div>
+    <div class="lang-hero reveal">
+      <div class="main-resource">
+        <span class="resource-tag">★ Principal Recomendado</span>
+        <h3 class="resource-name">Loecsen — Curso de Espanhol Gratuito</h3>
+        <ul class="resource-features">
+          <li>Plataforma 100% gratuita com frases práticas do dia a dia</li>
+          <li>Ideal para iniciantes e quem quer praticar conversação</li>
+          <li>Disponível em português — muito fácil de usar!</li>
+          <li>Temas: apresentações, trabalho, compras, saúde, transportes</li>
+          <li>Inclui áudio com pronúncia nativa espanhola</li>
+        </ul>
+        <a href="https://www.loecsen.com/pt/curso-espanhol#/pt/Conversacao" target="_blank" class="resource-btn">Acessar Curso Gratuito →</a>
+      </div>
+      <div class="other-resources">
+        <h3>Outros Recursos Gratuitos</h3>
+        <ul class="resource-list">
+          <li><span class="res-icon">🎮</span> <div><strong>Duolingo</strong> — duolingo.com<br/><small style="opacity:.65">10 minutos por dia, gamificação</small></div></li>
+          <li><span class="res-icon">💬</span> <div><strong>Babbel</strong> — babbel.com<br/><small style="opacity:.65">Lições focadas em conversação real</small></div></li>
+          <li><span class="res-icon">🏛</span> <div><strong>Instituto Cervantes</strong> — cervantes.es<br/><small style="opacity:.65">Exames DELE oficiais</small></div></li>
+          <li><span class="res-icon">📺</span> <div><strong>YouTube: Español con Juan</strong><br/><small style="opacity:.65">Aulas em português para brasileiros</small></div></li>
+          <li><span class="res-icon">🤝</span> <div><strong>Tandem / HelloTalk</strong><br/><small style="opacity:.65">Praticar com nativos espanhóis</small></div></li>
+        </ul>
+      </div>
+    </div>
+    <div class="reveal">
+      <table class="level-table">
+        <thead>
+          <tr>
+            <th>Nível</th>
+            <th>Classificação</th>
+            <th>Para que serve</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="level-pill">A1-A2</span></td>
+            <td>Básico</td>
+            <td>Comunicar necessidades simples</td>
+          </tr>
+          <tr>
+            <td><span class="level-pill">B1</span></td>
+            <td>Intermediário</td>
+            <td>Conversar no dia a dia</td>
+          </tr>
+          <tr>
+            <td><span class="level-pill">B2</span></td>
+            <td>Avançado</td>
+            <td>Trabalhar e estudar em espanhol</td>
+          </tr>
+          <tr>
+            <td><span class="level-pill">C1-C2</span></td>
+            <td>Fluente</td>
+            <td>Nacionalidade espanhola — exame DELE</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CAP 2 – TRABALHO ===== -->
+<section id="trabalho">
+  <div class="container">
+    <div class="section-header">
+      <div class="chapter-num">02</div>
+      <div class="section-title-group">
+        <p class="section-eyebrow">Capítulo 2</p>
+        <h2 class="section-title">Procurar<br/>Trabalho</h2>
+      </div>
+    </div>
+
+    <div class="trabalho-grid reveal">
+      <a href="https://eures.europa.eu/index_pt" target="_blank" class="job-site-card" style="border-top: 3px solid var(--sol);">
+        <div class="site-name">EURES</div>
+        <div class="site-url">eures.europa.eu</div>
+        <div class="site-desc">Rede Europeia de Emprego oficial da UE. Gratuito, com ofertas em toda a Europa. Ideal para quem tem residência portuguesa!</div>
+      </a>
+      <a href="https://www.infojobs.net" target="_blank" class="job-site-card">
+        <div class="site-name">InfoJobs</div>
+        <div class="site-url">infojobs.net</div>
+        <div class="site-desc">O maior portal de emprego em Espanha. Excelente para logística e indústria.</div>
+      </a>
+      <a href="https://es.indeed.com" target="_blank" class="job-site-card">
+        <div class="site-name">Indeed ES</div>
+        <div class="site-url">es.indeed.com</div>
+        <div class="site-desc">Agrega ofertas de vários sites. Muito completo e atualizado.</div>
+      </a>
+      <a href="https://www.linkedin.com" target="_blank" class="job-site-card">
+        <div class="site-name">LinkedIn</div>
+        <div class="site-url">linkedin.com</div>
+        <div class="site-desc">Crie perfil profissional e candidate-se diretamente às empresas.</div>
+      </a>
+      <a href="https://www.turijobs.com" target="_blank" class="job-site-card">
+        <div class="site-name">Turijobs</div>
+        <div class="site-url">turijobs.com</div>
+        <div class="site-desc">Especializado em hotelaria, turismo e restauração.</div>
+      </a>
+      <a href="https://www.jobatus.es" target="_blank" class="job-site-card">
+        <div class="site-name">Jobatus</div>
+        <div class="site-url">jobatus.es</div>
+        <div class="site-desc">Bom para operários, construção e serviços gerais.</div>
+      </a>
+    </div>
+
+    <div class="ett-section reveal" style="margin-top: 3rem;">
+      <h3>ETTs Recomendadas <small style="font-family:DM Sans;font-size:0.8rem;font-weight:400;color:var(--cinza)">(Empresas de Trabalho Temporário)</small></h3>
+      <div class="ett-grid">
+        <a href="https://www.adecco.es" target="_blank" class="ett-card">
+          <div class="ett-name">Adecco</div>
+          <div class="ett-spec">Industrial e logística — toda a Espanha</div>
+        </a>
+        <a href="https://www.randstad.es" target="_blank" class="ett-card">
+          <div class="ett-name">Randstad</div>
+          <div class="ett-spec">Logística, produção e armazém</div>
+        </a>
+        <a href="https://www.manpower.es" target="_blank" class="ett-card">
+          <div class="ett-name">Manpower</div>
+          <div class="ett-spec">Operadores de máquinas e condutores</div>
+        </a>
+        <a href="https://www.synergie.es" target="_blank" class="ett-card">
+          <div class="ett-name">Synergie</div>
+          <div class="ett-spec">Astúrias, Galiza e País Basco</div>
+        </a>
+        <a href="https://www.gigroup.com/es" target="_blank" class="ett-card">
+          <div class="ett-name">Gi Group</div>
+          <div class="ett-spec">Indústria automóvel</div>
+        </a>
+        <a href="https://www.eurofirms.es" target="_blank" class="ett-card">
+          <div class="ett-name">Eurofirms</div>
+          <div class="ett-spec">Catalunha, Valência e Madrid</div>
+        </a>
+      </div>
+    </div>
+
+    <div class="sepe-box reveal">
+      <div>
+        <h3>SEPE — Serviço Público de Emprego</h3>
+        <p>Registe-se gratuitamente para aceder a subsídios de desemprego, formações certificadas gratuitas e aumentar as suas hipóteses no mercado espanhol.</p>
+      </div>
+      <ul class="sepe-steps">
+        <li><span class="step-dot">1</span> Aceda ao site do SEPE: sepe.gob.es</li>
+        <li><span class="step-dot">2</span> Registe-se como demandante de emprego</li>
+        <li><span class="step-dot">3</span> Marque entrevista com orientador de emprego</li>
+        <li><span class="step-dot">4</span> Aceda a cursos de formação gratuitos certificados</li>
+        <li><span class="step-dot">5</span> Candidate-se às ofertas do portal oficial</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CAP 3 – APARTAMENTO ===== -->
+<section id="apartamento">
+  <div class="container">
+    <div class="section-header">
+      <div class="chapter-num">03</div>
+      <div class="section-title-group">
+        <p class="section-eyebrow">Capítulo 3</p>
+        <h2 class="section-title">Procurar<br/>Apartamento</h2>
+      </div>
+    </div>
+
+    <div class="apt-platforms reveal">
+      <a href="https://www.idealista.com" target="_blank" class="apt-card">
+        <div class="apt-name">Idealista</div>
+        <div class="apt-url">idealista.com</div>
+        <div class="apt-desc">O maior portal imobiliário da Espanha — particulares e imobiliárias</div>
+      </a>
+      <a href="https://www.fotocasa.es" target="_blank" class="apt-card">
+        <div class="apt-name">Fotocasa</div>
+        <div class="apt-url">fotocasa.es</div>
+        <div class="apt-desc">Muito usado em toda a Espanha — ótimas ferramentas de filtragem</div>
+      </a>
+      <a href="https://www.spotahome.com" target="_blank" class="apt-card">
+        <div class="apt-name">Spotahome</div>
+        <div class="apt-url">spotahome.com</div>
+        <div class="apt-desc">Reserva sem visita presencial — ideal para quem chega de fora</div>
+      </a>
+      <a href="https://www.flatio.com" target="_blank" class="apt-card">
+        <div class="apt-name">Flatio</div>
+        <div class="apt-url">flatio.com</div>
+        <div class="apt-desc">Contratos flexíveis para estadias médias — bom para recém-chegados</div>
+      </a>
+      <a href="https://www.roomgo.es" target="_blank" class="apt-card">
+        <div class="apt-name">Roomgo</div>
+        <div class="apt-url">roomgo.es</div>
+        <div class="apt-desc">Partilha de apartamento — economiza bastante nos primeiros meses!</div>
+      </a>
+      <a href="https://www.habitaclia.com" target="_blank" class="apt-card">
+        <div class="apt-name">Habitaclia</div>
+        <div class="apt-url">habitaclia.com</div>
+        <div class="apt-desc">Focado na Catalunha e Barcelona — descrições muito completas</div>
+      </a>
+      <a href="https://www.enalquiler.com" target="_blank" class="apt-card">
+        <div class="apt-name">Enalquiler</div>
+        <div class="apt-url">enalquiler.com</div>
+        <div class="apt-desc">Especializado em arrendamentos de longa duração</div>
+      </a>
+    </div>
+
+    <div class="apt-bottom reveal">
+      <div class="docs-box">
+        <h3>📋 Documentos Necessários</h3>
+        <ul class="doc-list">
+          <li>NIE (Número de Identificação de Estrangeiro)</li>
+          <li>Passaporte válido ou Título de Residência</li>
+          <li>Comprovativo de rendimentos (contrato trabalho)</li>
+          <li>Caução: normalmente 1 a 2 meses de renda</li>
+          <li>Empadronamiento — registo na câmara local</li>
+        </ul>
+        <div style="margin-top:1.5rem;padding:1rem;background:rgba(245,166,35,0.15);border-radius:10px;font-size:0.82rem;color:var(--sol);line-height:1.5;">
+          ⚠ Nunca transfira dinheiro sem ver o apartamento ou assinar contrato!<br/>Chegue com hospedagem temporária (Airbnb) e procure casa pessoalmente.
+        </div>
+      </div>
+      <div class="prices-box">
+        <h3>💰 Preços Médios 2026</h3>
+        <table class="price-table">
+          <thead>
+            <tr>
+              <th>Cidade</th>
+              <th>T1</th>
+              <th>Quarto</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Madrid</td><td><span class="price-tag">900–1400€</span></td><td><span class="price-tag">400–600€</span></td></tr>
+            <tr><td>Barcelona</td><td><span class="price-tag">950–1500€</span></td><td><span class="price-tag">450–650€</span></td></tr>
+            <tr><td>Sevilha</td><td><span class="price-tag">600–900€</span></td><td><span class="price-tag">300–450€</span></td></tr>
+            <tr><td>Bilbao</td><td><span class="price-tag">700–1000€</span></td><td><span class="price-tag">350–500€</span></td></tr>
+            <tr><td>Valência</td><td><span class="price-tag">650–950€</span></td><td><span class="price-tag">300–450€</span></td></tr>
+            <tr><td>Oviedo</td><td><span class="price-tag">500–750€</span></td><td><span class="price-tag">250–400€</span></td></tr>
+            <tr><td>Málaga</td><td><span class="price-tag">700–1000€</span></td><td><span class="price-tag">350–500€</span></td></tr>
+            <tr><td>Alicante</td><td><span class="price-tag">550–800€</span></td><td><span class="price-tag">280–420€</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CAP 4 – NIE ===== -->
+<section id="nie">
+  <div class="container">
+    <div class="section-header">
+      <div class="chapter-num">04</div>
+      <div class="section-title-group">
+        <p class="section-eyebrow">Capítulo 4</p>
+        <h2 class="section-title">Documentação<br/>NIE</h2>
+      </div>
+    </div>
+
+    <div class="nie-grid reveal">
+      <div class="nie-steps">
+        <div class="nie-step">
+          <div class="nie-step-num">1</div>
+          <div class="nie-step-content">
+            <h4>Agendar Online</h4>
+            <p>Acesse sede.gob.es — Cita Previa na Oficina de Extranjería</p>
+          </div>
+        </div>
+        <div class="nie-step">
+          <div class="nie-step-num">2</div>
+          <div class="nie-step-content">
+            <h4>Preparar Documentos</h4>
+            <p>Reúna TODOS os documentos com cópias antes do dia</p>
+          </div>
+        </div>
+        <div class="nie-step">
+          <div class="nie-step-num">3</div>
+          <div class="nie-step-content">
+            <h4>Pagar a Taxa</h4>
+            <p>Vá a qualquer banco — Modelo 790, código 12 (aprox. 10 euros)</p>
+          </div>
+        </div>
+        <div class="nie-step">
+          <div class="nie-step-num">4</div>
+          <div class="nie-step-content">
+            <h4>Comparecer</h4>
+            <p>Vá na data com documentos originais e cópias</p>
+          </div>
+        </div>
+        <div class="nie-step">
+          <div class="nie-step-num">5</div>
+          <div class="nie-step-content">
+            <h4>Aguardar</h4>
+            <p>Emitido em média em 2 a 4 semanas após entrega</p>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="nie-docs">
+          <h3>Documentos Necessários</h3>
+          <ul class="nie-doc-list">
+            <li>Passaporte válido (original + cópia)</li>
+            <li>Título de Residência Português (original + cópia)</li>
+            <li>Formulário EX-18 preenchido (disponível online)</li>
+            <li>Comprovativo do motivo: contrato de trabalho</li>
+            <li>Pagamento taxa: modelo 790, código 12 (~10 euros)</li>
+            <li>Empadronamiento se já estiver na Espanha</li>
+          </ul>
+          <div class="nie-tip">
+            💡 Com residência portuguesa pedes o NIE como cidadão europeu — processo mais simples e rápido!
+          </div>
+          <div class="nie-links">
+            <a href="https://sede.gob.es" target="_blank" class="nie-link">🔗 sede.gob.es — Agendar NIE Online</a>
+            <a href="https://www.interior.gob.es" target="_blank" class="nie-link">🔗 interior.gob.es — Formulário EX-18</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CAP 5 – ADVOGADO ===== -->
+<section id="advogado">
+  <div class="container">
+    <div class="section-header">
+      <div class="chapter-num">05</div>
+      <div class="section-title-group">
+        <p class="section-eyebrow">Capítulo 5</p>
+        <h2 class="section-title" style="color:var(--terra)">Advogado<br/>de Confiança</h2>
+      </div>
+    </div>
+
+    <div class="adv-layout reveal">
+      <div class="adv-card">
+        <h2 class="adv-name">Ramon Pacheco</h2>
+        <p class="adv-title">Especialista em Direito de Imigração · Espanha</p>
+        <div class="adv-phone">
+          <span style="font-size:1.5rem">📞</span>
+          <span class="adv-phone-num">+34 641 94 14 05</span>
+        </div>
+        <p style="font-size:0.82rem;color:rgba(253,246,227,0.6)">WhatsApp disponível · Atendimento em Português</p>
+        <a href="https://wa.me/34641941405" target="_blank" class="adv-wa-btn">
+          <span>💬</span> Entrar em Contacto via WhatsApp
+        </a>
+      </div>
+
+      <div class="adv-services">
+        <h3>Em que pode ajudar?</h3>
+        <ul class="service-list">
+          <li>Obtenção e renovação do NIE / TIE</li>
+          <li>Processos de reagrupamento familiar</li>
+          <li>Contratos de trabalho e direitos laborais</li>
+          <li>Recursos contra expulsão ou irregularidade</li>
+          <li>Pedido de cidadania espanhola (após 2 anos)</li>
+          <li>Assessoria em arrendamentos e contratos</li>
+          <li>Regularização de situação migratória</li>
+        </ul>
+
+        <div class="free-resources">
+          <h3>Recursos Jurídicos Gratuitos</h3>
+          <ul class="free-list">
+            <li>🏛 Consulado Brasileiro em Madrid: +34 91 435 99 00</li>
+            <li>🏛 Consulado Brasileiro em Barcelona: +34 93 488 22 88</li>
+            <li>🏛 Consulado Brasileiro em Sevilha: +34 95 422 88 00</li>
+            <li>🤝 Cruz Roja Española — cruzroja.es</li>
+            <li>🤝 ACCEM — accem.es · Cáritas — caritas.es</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CAP 6 – SAUDE ===== -->
+<section id="saude">
+  <div class="container">
+    <div class="section-header">
+      <div class="chapter-num">06</div>
+      <div class="section-title-group">
+        <p class="section-eyebrow">Capítulo 6</p>
+        <h2 class="section-title">Saúde, Bancos<br/>e Custo de Vida</h2>
+      </div>
+    </div>
+
+    <div class="saude-grid reveal">
+      <div class="saude-card featured">
+        <h3>Sistema de Saúde — SNS</h3>
+        <ul class="saude-list">
+          <li>Se trabalhares legalmente, tens acesso automático à saúde pública</li>
+          <li>Regista-te no Centro de Saúde da tua área (atenção primária)</li>
+          <li>Leva: NIE, empadronamiento e contrato de trabalho</li>
+          <li>Urgências hospitalares: gratuitas para qualquer pessoa</li>
+          <li>Para acesso completo: precisas do número da Seguridade Social</li>
+          <li>Farmácias abertas 24h em rotatividade — farmaciasguardia.com</li>
+          <li>Medicamentos com receita: comparticipados pelo SNS</li>
+        </ul>
+      </div>
+
+      <div class="saude-card">
+        <h3>🏦 Bancos Recomendados</h3>
+        <ul class="bank-list">
+          <li class="bank-item">
+            <span class="bank-icon" style="background:#1A9E3F15">💚</span>
+            <div>
+              <div class="bank-name">Wise</div>
+              <div class="bank-tip">Melhor para enviar dinheiro ao Brasil</div>
+            </div>
+          </li>
+          <li class="bank-item">
+            <span class="bank-icon" style="background:#2196F315">💙</span>
+            <div>
+              <div class="bank-name">N26</div>
+              <div class="bank-tip">Banco digital, abre 100% online</div>
+            </div>
+          </li>
+          <li class="bank-item">
+            <span class="bank-icon" style="background:#00529B15">🏛</span>
+            <div>
+              <div class="bank-name">CaixaBank</div>
+              <div class="bank-tip">Maior banco espanhol</div>
+            </div>
+          </li>
+          <li class="bank-item">
+            <span class="bank-icon" style="background:#EC000015">🔴</span>
+            <div>
+              <div class="bank-name">Santander</div>
+              <div class="bank-tip">Presença no Brasil também</div>
+            </div>
+          </li>
+          <li class="bank-item">
+            <span class="bank-icon" style="background:#00427815">🔵</span>
+            <div>
+              <div class="bank-name">BBVA</div>
+              <div class="bank-tip">App excelente, conta gratuita com NIE</div>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="saude-card" style="display:flex;flex-direction:column;justify-content:space-between;">
+        <h3>📊 Dica Rápida</h3>
+        <p style="font-size:0.85rem;color:var(--medio);line-height:1.6;margin-bottom:1rem;">Abra uma conta <strong>Wise</strong> antes de chegar à Espanha. Evita taxas altas de câmbio e facilita o envio de dinheiro ao Brasil.</p>
+        <p style="font-size:0.85rem;color:var(--medio);line-height:1.6;">O <strong>BBVA</strong> é muito popular entre imigrantes — app em português disponível!</p>
+      </div>
+    </div>
+
+    <div class="cost-table-box reveal">
+      <h3>💸 Custo de Vida Estimado / Mês</h3>
+      <table class="cost-table">
+        <thead>
+          <tr><th>Despesa</th><th>Valor Médio</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Quarto partilhado</td><td>300–500€</td></tr>
+          <tr><td>Alimentação</td><td>200–300€</td></tr>
+          <tr><td>Transporte público</td><td>40–60€</td></tr>
+          <tr><td>Telemóvel</td><td>15–30€</td></tr>
+          <tr><td>Internet</td><td>25–40€</td></tr>
+          <tr><td>Lazer</td><td>100–200€</td></tr>
+          <tr><td>TOTAL ESTIMADO</td><td>680–1.130€</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CAP 7 & 8 – WHATSAPP ===== -->
+<section id="whatsapp">
+  <div class="container">
+    <div class="section-header">
+      <div class="chapter-num">07</div>
+      <div class="section-title-group">
+        <p class="section-eyebrow">Capítulos 7 & 8</p>
+        <h2 class="section-title">Grupos<br/>WhatsApp</h2>
+      </div>
+    </div>
+
+    <div class="wa-alert reveal">
+      ⚠️ <span><strong>Aviso Importante:</strong> Não conheço nenhum adm destes grupos. NUNCA pague nada a ninguém de forma online sem ver pessoalmente. Tome cuidado!</span>
+    </div>
+
+    <div class="wa-main-group reveal">
+      <div class="wa-main-info">
+        <h3>🇧🇷 BR NA ESPANHA 🇪🇸 — Grupo Principal</h3>
+        <p>O grupo central da comunidade brasileira em toda a Espanha</p>
+      </div>
+      <a href="https://chat.whatsapp.com/LN34oKk68cyHo8lYoWqsDR" target="_blank" class="wa-join-btn">
+        💬 Entrar no Grupo Principal
+      </a>
+    </div>
+
+    <h3 style="font-family:'Fraunces',serif;font-size:1.2rem;font-weight:900;color:var(--terra);margin-bottom:1rem;" class="reveal">🏙 Grupos por Cidade</h3>
+    <div class="wa-cities-grid reveal">
+      <a href="https://chat.whatsapp.com/FIybygSmvaUJv91W3aDsgR" target="_blank" class="wa-city-card">
+        <div class="wa-city-flag">🏙</div>
+        <div class="wa-city-name">Brasileiros em Madrid</div>
+      </a>
+      <a href="https://chat.whatsapp.com/HrKF5rVQVG52bQms66ZWKr" target="_blank" class="wa-city-card">
+        <div class="wa-city-flag">🌊</div>
+        <div class="wa-city-name">Brasileiros em Barcelona</div>
+      </a>
+      <a href="https://chat.whatsapp.com/Iy1FMekComy0CoL8t0uL7K" target="_blank" class="wa-city-card">
+        <div class="wa-city-flag">☀️</div>
+        <div class="wa-city-name">Brasileiros em Málaga</div>
+      </a>
+      <a href="https://chat.whatsapp.com/CL2G6gQct0oHCRFtSMHhmO" target="_blank" class="wa-city-card">
+        <div class="wa-city-flag">🌅</div>
+        <div class="wa-city-name">Brasileiros em Valência</div>
+      </a>
+      <a href="https://chat.whatsapp.com/FBG09TsDb29AakWj1eIESv" target="_blank" class="wa-city-card">
+        <div class="wa-city-flag">🏖</div>
+        <div class="wa-city-name">Brasileiros em Alicante</div>
+      </a>
+      <a href="https://chat.whatsapp.com/B8EWSpeK9mU5osVDVctW4c" target="_blank" class="wa-city-card">
+        <div class="wa-city-flag">🕌</div>
+        <div class="wa-city-name">Brasileiros em Sevilha</div>
+      </a>
+      <a href="https://chat.whatsapp.com/G8Cwlv7vecTJ5E9hwZ4ldO" target="_blank" class="wa-city-card">
+        <div class="wa-city-flag">⛰</div>
+        <div class="wa-city-name">Brasileiros em Astúrias</div>
+      </a>
+      <a href="https://chat.whatsapp.com/FOkWnBGxeSJDppOQYku44N" target="_blank" class="wa-city-card">
+        <div class="wa-city-flag">🌿</div>
+        <div class="wa-city-name">Brasileiros em Galícia</div>
+      </a>
+      <a href="https://chat.whatsapp.com/C3qCM4nKfr19ZUMWmw9zPK" target="_blank" class="wa-city-card">
+        <div class="wa-city-flag">🌧</div>
+        <div class="wa-city-name">Brasileiros em Bilbao</div>
+      </a>
+      <a href="https://chat.whatsapp.com/L07S14K1HMZ5OuLhWMfcIi" target="_blank" class="wa-city-card">
+        <div class="wa-city-flag">🏰</div>
+        <div class="wa-city-name">Brasileiros em Zaragoza</div>
+      </a>
+      <a href="https://chat.whatsapp.com/BVaHmroNNURLWYAwj8Bd7f" target="_blank" class="wa-city-card">
+        <div class="wa-city-flag">🏝</div>
+        <div class="wa-city-name">Brasileiros em Palma</div>
+      </a>
+      <a href="https://chat.whatsapp.com/LsYAV5TcMy2BfY5gBUF2KM" target="_blank" class="wa-city-card">
+        <div class="wa-city-flag">🌺</div>
+        <div class="wa-city-name">Brasileiros em Granada</div>
+      </a>
+    </div>
+
+    <div class="wa-spec-grid reveal">
+      <a href="https://chat.whatsapp.com/FjFbhbFao9m0TUvOW1YBvP" target="_blank" class="wa-spec-card vagas">
+        <div class="wa-spec-type">Trabalho</div>
+        <div class="wa-spec-name">Ofertas & Demandas de Trabalho na Espanha</div>
+      </a>
+      <a href="https://chat.whatsapp.com/BsgYMMuxp0iDDq9QRZnWzb" target="_blank" class="wa-spec-card vagas" style="background:#145A32">
+        <div class="wa-spec-type">Trabalho</div>
+        <div class="wa-spec-name">Empregos — Espanha e Portugal</div>
+      </a>
+      <a href="https://whatsapp.com/channel/0029VaMhG1MG3R3j3aHIMQ20" target="_blank" class="wa-spec-card vagas" style="background:#0B5345">
+        <div class="wa-spec-type">Canal Oficial</div>
+        <div class="wa-spec-name">Ofertas de Trabalho — Canal Oficial</div>
+      </a>
+      <a href="https://chat.whatsapp.com/LhWlkh1uARZAXw0t8Asi5j" target="_blank" class="wa-spec-card quartos">
+        <div class="wa-spec-type">Desapego</div>
+        <div class="wa-spec-name">Desapego Madrid — Móveis e Objetos</div>
+      </a>
+      <a href="https://chat.whatsapp.com/IzrPBBMFdCZP775zEkpvlDP" target="_blank" class="wa-spec-card quartos" style="background:#922B21">
+        <div class="wa-spec-type">Aluguer</div>
+        <div class="wa-spec-name">Alquiler Madrid — Quartos e Casas</div>
+      </a>
+      <a href="https://chat.whatsapp.com/CEiLUnO2ZQ2KUdvgcJz0Oy" target="_blank" class="wa-spec-card maes">
+        <div class="wa-spec-type">Mamães</div>
+        <div class="wa-spec-name">Mamães e Grávidas na Espanha</div>
+      </a>
+    </div>
+
+    <div style="margin-top:2rem;padding:1.5rem;background:var(--branco);border-radius:14px;border:1px solid var(--bege);" class="reveal">
+      <p style="font-size:0.88rem;color:var(--medio)">📹 <strong>Vídeo explicativo sobre Vistos para a Espanha:</strong> <a href="https://youtu.be/SjXwHR1RzLI" target="_blank" style="color:var(--tomate);font-weight:600">youtu.be/SjXwHR1RzLI</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CAP 9 – DICAS ===== -->
+<section id="dicas">
+  <div class="container">
+    <div class="section-header">
+      <div class="chapter-num">09</div>
+      <div class="section-title-group">
+        <p class="section-eyebrow">Capítulo 9</p>
+        <h2 class="section-title">Dicas<br/>de Ouro</h2>
+      </div>
+    </div>
+
+    <div class="dicas-grid reveal">
+      <div class="dica-card">
+        <div class="dica-icon">⚖️</div>
+        <div class="dica-title">Guarda o número do advogado</div>
+        <div class="dica-text">Ramon Pacheco: +34 641 94 14 05. Ter apoio jurídico disponível pode poupar muito tempo, dinheiro e stress.</div>
+      </div>
+      <div class="dica-card">
+        <div class="dica-icon">🏨</div>
+        <div class="dica-title">Chegue com hospedagem reservada</div>
+        <div class="dica-text">Airbnb ou pensão por 1–2 semanas enquanto procura apartamento fixo. Nunca vá sem plano B!</div>
+      </div>
+      <div class="dica-card">
+        <div class="dica-icon">📋</div>
+        <div class="dica-title">Trate o NIE nos primeiros dias</div>
+        <div class="dica-text">Sem NIE não podes trabalhar nem abrir conta. É a prioridade número 1 ao chegar na Espanha.</div>
+      </div>
+      <div class="dica-card">
+        <div class="dica-icon">💸</div>
+        <div class="dica-title">Abra conta Wise antes de chegar</div>
+        <div class="dica-text">Evita taxas altas de câmbio e facilita o envio de dinheiro ao Brasil de forma rápida e barata.</div>
+      </div>
+      <div class="dica-card">
+        <div class="dica-icon">🗣</div>
+        <div class="dica-title">Fale espanhol desde o primeiro dia</div>
+        <div class="dica-text">Os espanhóis valorizam muito quem tenta falar a língua deles. Não tenha vergonha — tente sempre!</div>
+      </div>
+      <div class="dica-card">
+        <div class="dica-icon">🏛</div>
+        <div class="dica-title">Faça o empadronamiento logo</div>
+        <div class="dica-text">Precisa para o NIE, para a saúde e para muitos outros trâmites. É gratuito na câmara local.</div>
+      </div>
+      <div class="dica-card">
+        <div class="dica-icon">💬</div>
+        <div class="dica-title">Entre nos grupos de WhatsApp</div>
+        <div class="dica-text">A comunidade brasileira é enorme e ajuda muito — dicas, empregos e casas. Não subestime!</div>
+      </div>
+      <div class="dica-card">
+        <div class="dica-icon">🎓</div>
+        <div class="dica-title">Aproveite os cursos do SEPE</div>
+        <div class="dica-text">Após registar como desempregado, tens acesso a formações certificadas gratuitas — investe no teu futuro!</div>
+      </div>
+      <div class="dica-card">
+        <div class="dica-icon">🇵🇹</div>
+        <div class="dica-title">Título de Residência Português</div>
+        <div class="dica-text">Vale na Espanha! Não precisas de visto — és visto como cidadão europeu. Uma vantagem enorme!</div>
+      </div>
+    </div>
+
+    <div style="text-align:center;margin-top:4rem;padding:3rem;background:rgba(253,246,227,0.08);border-radius:20px;border:1px solid rgba(245,166,35,0.2);" class="reveal">
+      <div style="font-size:2.5rem;margin-bottom:1rem">🇧🇷 + 🇪🇸 = ❤️</div>
+      <p style="font-family:'Fraunces',serif;font-size:1.3rem;color:var(--sol);font-weight:700;margin-bottom:0.75rem">Boa sorte na tua nova vida em Espanha!</p>
+      <p style="font-size:0.9rem;color:rgba(253,246,227,0.7);max-width:50ch;margin:0 auto;line-height:1.7">Lembra-te: o caminho pode ter obstáculos, mas com preparação, determinação e as ferramentas certas, consegues construir uma vida incrível. A Espanha é um país cheio de oportunidades!</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <p><strong>Guia do Imigrante Brasileiro na Espanha</strong> · Edição 2026<br/>
+  Este guia foi criado para ajudar brasileiros que querem morar, trabalhar e recomeçar na Espanha.<br/>
+  <small>Não me responsabilizo por grupos de terceiros. Nunca pague online sem verificação presencial.</small></p>
+</footer>
+
+<script>
+// Scroll progress bar
+const progressBar = document.getElementById('scrollProgress');
+const navbar = document.getElementById('navbar');
+
+window.addEventListener('scroll', () => {
+  const scrollTop = window.scrollY;
+  const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+  const progress = (scrollTop / docHeight) * 100;
+  progressBar.style.width = progress + '%';
+
+  navbar.classList.toggle('scrolled', scrollTop > 50);
+});
+
+// Intersection observer for reveal animations
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      setTimeout(() => {
+        entry.target.classList.add('visible');
+      }, 100);
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
